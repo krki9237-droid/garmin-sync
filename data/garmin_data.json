@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T18:44:59+09:00",
+ "generated_at": "2026-11-29T21:44:32+09:00",
  "lookback_days": 14,
  "activities": [
   {
@@ -12,8 +12,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 2012.469970703125,
    "duration": 527.5800170898438,
@@ -138,8 +138,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 4083.070068359375,
    "duration": 1083.31201171875,
@@ -321,8 +321,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 157.47000122070312,
    "duration": 21.16699981689453,
@@ -409,8 +409,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 156.52000427246094,
    "duration": 24.30299949645996,
@@ -497,8 +497,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 2010.2099609375,
    "duration": 601.6510009765625,
@@ -623,8 +623,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 18017.359375,
    "duration": 4858.26513671875,
@@ -1053,8 +1053,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 2012.1400146484375,
    "duration": 540.7050170898438,
@@ -1179,8 +1179,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 5010.06982421875,
    "duration": 1246.6400146484375,
@@ -1362,8 +1362,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 2017.8900146484375,
    "duration": 584.0369873046875,
@@ -1488,8 +1488,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 8010.6201171875,
    "duration": 2325.208984375,
@@ -1727,8 +1727,8 @@
     "typeKey": "running",
     "parentTypeId": 17,
     "isHidden": false,
-    "restricted": false,
-    "trimmable": true
+    "trimmable": true,
+    "restricted": false
    },
    "distance": 22014.2109375,
    "duration": 6139.998046875,
