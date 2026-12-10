@@ -1,8 +1,9 @@
 """One-off: fetch daily steps for 2026-01-01 to 2026-12-10.
 
 Reuses the token restore method from garmin_sync.py: the
-GARMIN_TOKENS_B64 environment variable is Base64-decoded and the
-resulting token dict is passed to Garmin().login(tokenstore=...).
+GARMIN_TOKENS_B64 environment variable holds a Base64-encoded zip
+of the Garmin token directory. It is Base64-decoded, unzipped to
+~/.garmin_tokens, and the client logs in with Garmin().login(str(TOKEN_DIR)).
 No username/password login to Garmin Connect is used.
 
 Output: data/steps_2026.json as
@@ -11,24 +12,38 @@ Days that could not be fetched get steps=null.
 """
 
 import base64
+import io
 import json
 import os
+import zipfile
 from datetime import date, timedelta
+from pathlib import Path
 
 from garminconnect import Garmin
 
 START = date(2026, 1, 1)
 END = date(2026, 12, 10)
+TOKEN_DIR = Path.home() / ".garmin_tokens"
 OUTPUT = os.path.join(os.path.dirname(__file__), "data", "steps_2026.json")
 
 
-def login():
-    tokens_b64 = os.environ.get("GARMIN_TOKENS_B64")
-    if not tokens_b64:
+def restore_tokens():
+    b64 = os.environ.get("GARMIN_TOKENS_B64", "").strip()
+    if not b64:
         raise SystemExit("GARMIN_TOKENS_B64 is not set")
-    tokens = json.loads(base64.b64decode(tokens_b64))
+    raw = base64.b64decode(b64)
+    TOKEN_DIR.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        zf.extractall(TOKEN_DIR)
+    files = [p.name for p in TOKEN_DIR.rglob("*") if p.is_file()]
+    print(f"Restored tokens to {TOKEN_DIR}: {files}")
+    return TOKEN_DIR
+
+
+def login():
+    token_dir = restore_tokens()
     api = Garmin()
-    api.login(tokenstore=tokens)
+    api.login(str(token_dir))
     return api
 
 
