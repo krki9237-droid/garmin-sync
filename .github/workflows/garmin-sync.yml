@@ -26,8 +26,8 @@ jobs:
 
       - name: Fetch Garmin data
         env:
-          GARMIN_TOKENS_B64: ${{ secrets.GARMIN_TOKENS_B64 }}
-        run: python garmin_sync.py
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
+        run: python garmin_sync_personal.py
 
       - name: Commit updated data
         run: |
