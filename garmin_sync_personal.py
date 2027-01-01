@@ -21,6 +21,7 @@ Environment:
 """
 
 import io
+import zipfile
 import json
 import os
 import sys
@@ -114,6 +115,10 @@ def fit_laps(token: str, activity_id) -> list:
         print("WARN: fitparse not installed; laps omitted")
         return []
     raw = api_get_bytes(token, f"/download-service/files/activity/{activity_id}")
+    if raw[:2] == b"PK":  # download endpoint returns a zip containing the .fit
+        with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+            names = [n for n in zf.namelist() if n.lower().endswith(".fit")]
+            raw = zf.read(names[0]) if names else zf.read(zf.namelist()[0])
     fit = FitFile(io.BytesIO(raw))
     laps = []
     for i, msg in enumerate(fit.get_messages("lap"), start=1):
@@ -187,6 +192,18 @@ def fetch_activities(token: str, start: date, today: date) -> list:
     return activities
 
 
+def as_list(resp):
+    if isinstance(resp, list):
+        return resp
+    if isinstance(resp, dict):
+        for v in resp.values():
+            if isinstance(v, list) and v and isinstance(v[0], dict):
+                return v
+        if resp.get("calendarDate"):
+            return [resp]
+    return []
+
+
 def fetch_daily(token: str, start: date, today: date) -> dict:
     daily = {
         (start + timedelta(days=i)).isoformat(): {
@@ -198,20 +215,20 @@ def fetch_daily(token: str, start: date, today: date) -> dict:
     sleeps = safe("sleep summaries", lambda: api_get(
         token, "/sleep-service/sleep/dailySleepSummariesByDate",
         {"startDate": start.isoformat(), "endDate": today.isoformat()}), []) or []
-    for s in sleeps if isinstance(sleeps, list) else []:
+    for s in as_list(sleeps):
         d = s.get("calendarDate") or s.get("date")
         if d in daily:
             daily[d]["sleep"] = s
     hrvs = safe("hrv summaries", lambda: api_get(
         token, f"/hrv-service/hrv/daily/{start.isoformat()}/{today.isoformat()}"), []) or []
-    for h in hrvs if isinstance(hrvs, list) else []:
+    for h in as_list(hrvs):
         d = h.get("calendarDate") or h.get("date")
         if d in daily:
             daily[d]["hrv"] = h
     stats = safe("daily summaries", lambda: api_get(
         token, "/usersummary-service/v2/dailysummaries",
         {"startDate": start.isoformat(), "endDate": today.isoformat()}), []) or []
-    for st in stats if isinstance(stats, list) else []:
+    for st in as_list(stats):
         d = st.get("calendarDate") or st.get("date")
         if d in daily:
             daily[d]["stats"] = st
